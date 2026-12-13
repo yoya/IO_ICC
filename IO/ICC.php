@@ -1,6 +1,6 @@
 <?php
 /*
-  IO_ICC class -- v2.1.0
+  IO_ICC class -- v2.1.1
   (c) 2015/08/02- yoya@awm.jp
 */
 
