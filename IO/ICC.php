@@ -32,6 +32,8 @@ class IO_ICC {
     }
     //
     function parse($iccdata) {
+        $this->_tags = array();
+        $this->_tagMD5s = array();
         $this->_iccdata = $iccdata;
         $reader = new IO_ICC_Bit();
         $reader->input($iccdata);

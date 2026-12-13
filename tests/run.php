@@ -889,5 +889,14 @@ check("iccgbr v4 (A2B1 without CLUT)", [1, "A2B1: unsupported (type:mAB , need m
 list($status, $out, $err) = runPHP(['sample/iccgbr.php', $gray]);
 check("iccgbr gray", [1, "not an RGB profile (ColorSpace:GRAY)\n"], [$status, $err]);
 
+// Reusing the parser must give the same output as parsing the second file alone.
+$used = new IO_ICC();
+$used->parse(file_get_contents(__DIR__.'/data/v2-rgb.icc'));
+$second = file_get_contents(__DIR__.'/data/v4-gray.icc');
+$used->parse($second);
+$fresh = new IO_ICC();
+$fresh->parse($second);
+check('parse twice: second file only', $fresh->build(), $used->build());
+
 echo "passed: $passed, failed: $failed".PHP_EOL;
 exit($failed ? 1 : 0);
